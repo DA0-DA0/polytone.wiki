@@ -13,8 +13,10 @@ As a result of the first rule, outposts that are controllers can execute message
 
 The second rule means that user's outpost accounts can be entirely separate from their regular accounts. This is useful because:
 
-1. An outpost can be added to a chain without modifying an existing Polytone deployment on that chain.
-2. A security vulnerability in the outpost will not impact a user's main Polytone account.
+1. An outpost can be deployed without a polytone deployment, because rule one scopes message execution to ones the outpost allows.
+2. A security vulnerability in the outpost will not impact a user's main remote account.
+
+
 
 I suspect this will allow for very safe outpost configurations.
 
