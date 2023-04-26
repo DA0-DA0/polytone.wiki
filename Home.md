@@ -1,9 +1,10 @@
 Welcome to the Polytone wiki! Polytone is a protocol that gives every smart contract an account on every IBC-connected blockchain. At the moment, Polytone has a CosmWasm implementation so CosmWasm chains can deploy Polytone today!
 
-DAOs are smart contracts, so using Polytone DAOs can create accounts on other chains and do things like:
+- [How to use Polytone](https://github.com/DA0-DA0/polytone/wiki/How-to-use-Polytone)
+- [How Polytone Works](https://github.com/DA0-DA0/polytone/wiki/How-Polytone-Works)
 
-- Stake tokens and participate in proof-of-stake on other chains.
-- Control accounts on blockchains like Terra and Neutron and interact with defi and the menu of protocols on those chains.
-- List NFTs and perform swaps on DEXes across the Cosmos ecosystem.
 
-![image](https://user-images.githubusercontent.com/30676292/230241499-4ef7c7d4-4907-4b15-af1a-164000bcebf9.png)
+## Acknowledgements
+
+Thanks to Shane, humanalgorithm, and the Stargaze team for encouraging this work and helping ideate on the idea of an outpost specific interchain accounts. Also thanks to Belsy, Ethan, and larry0x for the design feedback and great technical discussion in our CW-ICA Telegram chat. Thank you as well to Jake and Noah who helped in the design, ideation, and relaying for Polytone. And finally, thank you to the Juno community DAO for funding this work!
+
