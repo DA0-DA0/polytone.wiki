@@ -114,7 +114,7 @@ echo "\n$DEST_CHAIN_ID\n"
 DEST_BLOCK_MAX_GAS=$(DEST_BINARY query params subspace baseapp BlockParams --output json | jq -r '.value' | jq -r '.max_gas')
 
 ## Voice
-VOICE_TX=$(DEST_BINARY tx wasm init $DEST_VOICE_CODE_ID "{\"proxy_code_id\":"$DEST_PROXY_CODE_ID", \"block_max_gas\":\"$DEST_BLOCK_MAX_GAS\"}" --label "polytone_voice_from_$SRC_CHAIN_ID" --no-admin --from $DEST_ADDRESS --gas-prices $DEST_GAS_PRICES --gas auto --gas-adjustment 2 --yes --output json | jq -r '.txhash')
+VOICE_TX=$(DEST_BINARY tx wasm init $DEST_VOICE_CODE_ID "{\"proxy_code_id\":\"$DEST_PROXY_CODE_ID\", \"block_max_gas\":\"$DEST_BLOCK_MAX_GAS\"}" --label "polytone_voice_from_$SRC_CHAIN_ID" --no-admin --from $DEST_ADDRESS --gas-prices $DEST_GAS_PRICES --gas auto --gas-adjustment 2 --yes --output json | jq -r '.txhash')
 echo "voice: $VOICE_TX"
 sleep 12
 VOICE_CONTRACT=$(DEST_BINARY query tx $VOICE_TX --output json | jq -r '.logs[0].events[0].attributes[0].value')
