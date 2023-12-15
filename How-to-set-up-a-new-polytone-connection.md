@@ -131,27 +131,25 @@ reactivate them via governance. Thus, we can use the same connection these
 channels use for our new channel pair.
 
 ```bash
-CONNECTION=
-
 SRC_CHAIN_ID=
-SRC_NOTE_CONTRACT=
+SRC_CONNECTION=
+NOTE_CONTRACT=
 
-DEST_CHAIN_ID=
-DEST_VOICE_CONTRACT=
+VOICE_CONTRACT=
 
-hermes create channel --a-chain $SRC_CHAIN_ID --a-connection $CONNECTION --a-port wasm.$SRC_NOTE_CONTRACT --b-port wasm.$DEST_VOICE_CONTRACT --channel-version polytone-1
+hermes create channel --a-chain $SRC_CHAIN_ID --a-connection $SRC_CONNECTION --a-port wasm.$NOTE_CONTRACT --b-port wasm.$VOICE_CONTRACT --channel-version polytone-1
 ```
 
 OR in the event that we have to create a new connection:
 
 ```bash
 SRC_CHAIN_ID=
-SRC_NOTE_CONTRACT=
+NOTE_CONTRACT=
 
 DEST_CHAIN_ID=
-DEST_VOICE_CONTRACT=
+VOICE_CONTRACT=
 
-hermes create channel --a-chain $SRC_CHAIN_ID --b-chain $DEST_CHAIN_ID --a-port wasm.$SRC_NOTE_CONTRACT --b-port wasm.$DEST_VOICE_CONTRACT --new-client-connection --channel-version polytone-1
+hermes create channel --a-chain $SRC_CHAIN_ID --b-chain $DEST_CHAIN_ID --a-port wasm.$NOTE_CONTRACT --b-port wasm.$VOICE_CONTRACT --new-client-connection --channel-version polytone-1
 ```
 
 When creating a new connection, you risk the light client expiring, which
