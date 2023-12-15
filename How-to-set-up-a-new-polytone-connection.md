@@ -84,40 +84,40 @@ SRC_LISTENER_CODE_ID=
 SRC_ADDRESS=
 SRC_GAS_PRICES=
 SRC_CHAIN_ID=
+SRC_BLOCK_MAX_GAS=
 
 DEST_VOICE_CODE_ID=
 DEST_PROXY_CODE_ID=
 DEST_ADDRESS=
 DEST_GAS_PRICES=
 DEST_CHAIN_ID=
+DEST_BLOCK_MAX_GAS=
 
 # Source chain
 echo "\n$SRC_CHAIN_ID\n"
-SRC_BLOCK_MAX_GAS=$(SRC_BINARY query params subspace baseapp BlockParams --output json | jq -r '.value' | jq -r '.max_gas')
 
 ## Note
 NOTE_TX=$(SRC_BINARY tx wasm init $SRC_NOTE_CODE_ID "{\"block_max_gas\":\"$SRC_BLOCK_MAX_GAS\"}" --label "polytone_note_to_$DEST_CHAIN_ID" --no-admin --from $SRC_ADDRESS --gas-prices $SRC_GAS_PRICES --gas auto --gas-adjustment 2 --yes --output json | jq -r '.txhash')
 echo "note: $NOTE_TX"
 sleep 12
-NOTE_CONTRACT=$(SRC_BINARY query tx $NOTE_TX --output json | jq -r '.logs[0].events[0].attributes[0].value')
+NOTE_CONTRACT=$(SRC_BINARY query tx $NOTE_TX --output json | jq -r '.logs[0].events[] | select(.type=="instantiate") | .attributes[] | select(.key=="_contract_address") | .value')
 echo "note: $NOTE_CONTRACT"
 
 ## Listener
 LISTENER_TX=$(SRC_BINARY tx wasm init $SRC_LISTENER_CODE_ID "{\"note\":\"$NOTE_CONTRACT\"}" --label "polytone_listener_from_$DEST_CHAIN_ID" --no-admin --from $SRC_ADDRESS --gas-prices $SRC_GAS_PRICES --gas auto --gas-adjustment 2 --yes --output json | jq -r '.txhash')
 echo "listener: $LISTENER_TX"
 sleep 12
-LISTENER_CONTRACT=$(SRC_BINARY query tx $LISTENER_TX --output json | jq -r '.logs[0].events[0].attributes[0].value')
+LISTENER_CONTRACT=$(SRC_BINARY query tx $LISTENER_TX --output json | jq -r '.logs[0].events[] | select(.type=="instantiate") | .attributes[] | select(.key=="_contract_address") | .value')
 echo "listener: $LISTENER_CONTRACT"
 
 # Destination chain
 echo "\n$DEST_CHAIN_ID\n"
-DEST_BLOCK_MAX_GAS=$(DEST_BINARY query params subspace baseapp BlockParams --output json | jq -r '.value' | jq -r '.max_gas')
 
 ## Voice
 VOICE_TX=$(DEST_BINARY tx wasm init $DEST_VOICE_CODE_ID "{\"proxy_code_id\":\"$DEST_PROXY_CODE_ID\", \"block_max_gas\":\"$DEST_BLOCK_MAX_GAS\"}" --label "polytone_voice_from_$SRC_CHAIN_ID" --no-admin --from $DEST_ADDRESS --gas-prices $DEST_GAS_PRICES --gas auto --gas-adjustment 2 --yes --output json | jq -r '.txhash')
 echo "voice: $VOICE_TX"
 sleep 12
-VOICE_CONTRACT=$(DEST_BINARY query tx $VOICE_TX --output json | jq -r '.logs[0].events[0].attributes[0].value')
+VOICE_CONTRACT=$(DEST_BINARY query tx $VOICE_TX --output json | jq -r '.logs[0].events[] | select(.type=="instantiate") | .attributes[] | select(.key=="_contract_address") | .value')
 echo "voice: $VOICE_CONTRACT"
 ```
 
